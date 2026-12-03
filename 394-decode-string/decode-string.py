@@ -1,34 +1,28 @@
-
 class Solution:
     def decodeString(self, s: str) -> str:
         """
-        Time Complexity: O(n + k)
-        Space Complexity: O(n + k)
+        Time Complexity = O(n + k)
+        Space Complexity = O(n + k)
 
         n = length of the input string
         k = length of the decoded string
         """
-        counts = []
-        texts = []
-        current = ""
-        number = 0
+        count_stack = []
+        string_stack = []
+        current_string = ""
+        current_number = 0
 
         for c in s:
             if c.isdigit():
-                number = number * 10 + int(c)
-
+                current_number = current_number*10 + int(c)
             elif c == "[":
-                counts.append(number)
-                texts.append(current)
-                number = 0
-                current = ""
-
+                string_stack.append(current_string)
+                current_string = ""
+                count_stack.append(current_number)
+                current_number = 0
             elif c == "]":
-                count = counts.pop()
-                saved = texts.pop()
-                current = saved + (current * count)
-
+                current_string = string_stack.pop() + (current_string * count_stack.pop())
             else:
-                current += c
+                current_string += c
 
-        return current
+        return current_string
